@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engenharia Civil para Crianças 🏗️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                        'baloo': ['Baloo 2', 'cursive'],
+                    },
+                    colors: {
+                        'eng-blue': '#2563EB',
+                        'eng-yellow': '#F59E0B',
+                        'eng-green': '#10B981',
+                        'eng-orange': '#F97316',
+                        'eng-red': '#EF4444',
+                        'eng-purple': '#8B5CF6',
+                        'eng-cyan': '#06B6D4',
+                        'eng-pink': '#EC4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; }
+        .font-baloo { font-family: 'Baloo 2', cursive; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563EB 40%, #06B6D4 70%, #10B981 100%);
+        }
+
+        .section-gradient-blue {
+            background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+        }
+        .section-gradient-green {
+            background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+        }
+        .section-gradient-yellow {
+            background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+        }
+        .section-gradient-purple {
+            background: linear-gradient(180deg, #F5F3FF 0%, #FFFFFF 100%);
+        }
+        .section-gradient-orange {
+            background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+        }
+        .section-gradient-cyan {
+            background: linear-gradient(180deg, #ECFEFF 0%, #FFFFFF 100%);
+        }
+        .section-gradient-pink {
+            background: linear-gradient(180deg, #FDF2F8 0%, #FFFFFF 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pulse-slow {
+            animation: pulseSlow 2s ease-in-out infinite;
+        }
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            border-radius: 2px;
+            background: #F59E0B;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-left: 5px solid #F59E0B;
+        }
+
+        .material-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .material-card:hover {
+            transform: scale(1.03) translateY(-4px);
+        }
+
+        .brick-wall {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3px;
+            padding: 10px;
+            background: #d4c5a9;
+            border-radius: 8px;
+            min-height: 200px;
+        }
+
+        .brick {
+            background: #c0392b;
+            border-radius: 3px;
+            min-height: 28px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .brick:hover { background: #e74c3c; }
+        .brick.concrete { background: #7f8c8d; }
+        .brick.concrete:hover { background: #95a5a6; }
+        .brick.steel { background: #2c3e50; }
+        .brick.steel:hover { background: #34495e; }
+        .brick.wood { background: #8B4513; }
+        .brick.wood:hover { background: #A0522D; }
+
+        .quiz-option {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            transform: scale(1.02);
+        }
+        .quiz-option.correct {
+            background: #D1FAE5 !important;
+            border-color: #10B981 !important;
+            color: #065F46 !important;
+        }
+        .quiz-option.wrong {
+            background: #FEE2E2 !important;
+            border-color: #EF4444 !important;
+            color: #991B1B !important;
+        }
+
+        .gallery-img {
+            transition: all 0.4s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .view-svg {
+            transition: all 0.3s;
+        }
+        .view-svg:hover {
+            transform: scale(1.05);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
+
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="#home" class="flex items-center gap-2">
+                    <span class="text-2xl">🏗️</span>
+                    <span class="font-baloo font-bold text-eng-blue text-lg md:text-xl">Eng. Civil Kids</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+                    <a href="#home" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Início</a>
+                    <a href="#sobre" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Sobre</a>
+                    <a href="#matematica" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Matemática</a>
+                    <a href="#desenho" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Desenho</a>
+                    <a href="#materiais" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Materiais</a>
+                    <a href="#curiosidades" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Curiosidades</a>
+                    <a href="#jogos" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Jogos</a>
+                    <a href="#calculadoras" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Calculadoras</a>
+                    <a href="#galeria" class="nav-link px-3 py-2 text-eng-blue hover:text-eng-yellow">Galeria</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                    <i data-lucide="menu" class="w-6 h-6 text-eng-blue"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 h-full w-72 bg-white shadow-2xl z-50 p-6 lg:hidden">
+            <div class="flex items-center justify-between mb-8">
+                <span class="font-baloo font-bold text-eng-blue text-lg">🏗️ Menu</span>
+                <button id="closeMenuBtn" class="p-2 rounded-lg hover:bg-gray-100">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-600"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="#home" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🏠 Início</a>
+                <a href="#sobre" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">ℹ️ Sobre</a>
+                <a href="#matematica" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">📐 Matemática</a>
+                <a href="#desenho" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">✏️ Desenho</a>
+                <a href="#materiais" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🧱 Materiais</a>
+                <a href="#curiosidades" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🤔 Curiosidades</a>
+                <a href="#jogos" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🎮 Jogos</a>
+                <a href="#calculadoras" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🔢 Calculadoras</a>
+                <a href="#galeria" class="mobile-link px-4 py-3 rounded-xl hover:bg-blue-50 font-semibold text-eng-blue transition">🖼️ Galeria</a>
+            </div>
+        </div>
+        <div id="menuOverlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 text-6xl float-animation" style="animation-delay:0s">🏠</div>
+            <div class="absolute top-40 right-20 text-5xl float-animation" style="animation-delay:0.5s">🌉</div>
+            <div class="absolute bottom-40 left-20 text-5xl float-animation" style="animation-delay:1s">🏢</div>
+            <div class="absolute bottom-20 right-10 text-6xl float-animation" style="animation-delay:1.5s">🏗️</div>
+            <div class="absolute top-60 left-1/2 text-4xl float-animation" style="animation-delay:0.8s">📐</div>
+            <div class="absolute bottom-60 left-1/3 text-4xl float-animation" style="animation-delay:1.2s">✏️</div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-5 py-2 mb-6">
+                        <span class="text-white font-semibold text-sm">🎓 Projeto Educativo e Divertido</span>
+                    </div>
+                    <h1 class="font-baloo text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                        Engenharia Civil<br>
+                        <span class="text-eng-yellow">para Crianças!</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-blue-100 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Bem-vindo! Aqui você aprenderá de forma divertida como funcionam as construções, a matemática e os desenhos utilizados pelos engenheiros. 🚀
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#matematica" class="bg-eng-yellow hover:bg-yellow-400 text-gray-900 font-bold px-8 py-4 rounded-2xl transition-all hover:scale-105 shadow-lg flex items-center gap-2">
+                            <span>📐</span> Começar Aprendendo
+                        </a>
+                        <a href="#jogos" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-2xl transition-all hover:scale-105 border-2 border-white/30 flex items-center gap-2">
+                            <span>🎮</span> Jogar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="relative">
+                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                            <img src="http://static.photos/cityscape/640x360/42" alt="Construções" class="rounded-2xl shadow-2xl w-full object-cover" style="max-height:340px">
+                            <div class="absolute -bottom-4 -right-4 bg-eng-yellow rounded-2xl p-4 shadow-xl pulse-slow">
+                                <span class="text-3xl">🏗️</span>
+                            </div>
+                            <div class="absolute -top-4 -left-4 bg-eng-green rounded-2xl p-4 shadow-xl pulse-slow" style="animation-delay:0.5s">
+                                <span class="text-3xl">📐</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access Buttons -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="#matematica" class="bg-white/15 backdrop-blur-sm hover:bg-white/25 rounded-2xl p-5 text-center transition-all hover:scale-105 border border-white/20 group">
+                    <div class="text-4xl mb-2">📐</div>
+                    <span class="text-white font-bold text-sm group-hover:text-eng-yellow transition">Matemática</span>
+                </a>
+                <a href="#desenho" class="bg-white/15 backdrop-blur-sm hover:bg-white/25 rounded-2xl p-5 text-center transition-all hover:scale-105 border border-white/20 group">
+                    <div class="text-4xl mb-2">✏️</div>
+                    <span class="text-white font-bold text-sm group-hover:text-eng-yellow transition">Desenho Técnico</span>
+                </a>
+                <a href="#materiais" class="bg-white/15 backdrop-blur-sm hover:bg-white/25 rounded-2xl p-5 text-center transition-all hover:scale-105 border border-white/20 group">
+                    <div class="text-4xl mb-2">🧱</div>
+                    <span class="text-white font-bold text-sm group-hover:text-eng-yellow transition">Materiais</span>
+                </a>
+                <a href="#jogos" class="bg-white/15 backdrop-blur-sm hover:bg-white/25 rounded-2xl p-5 text-center transition-all hover:scale-105 border border-white/20 group">
+                    <div class="text-4xl mb-2">🎮</div>
+                    <span class="text-white font-bold text-sm group-hover:text-eng-yellow transition">Jogos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O PROJETO -->
+    <section id="sobre" class="section-gradient-blue py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-blue-100 text-eng-blue font-bold px-4 py-2 rounded-full text-sm mb-4">ℹ️ SOBRE O PROJETO</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Conheça Nosso Projeto</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <img src="http://static.photos/education/640x360/15" alt="Crianças aprendendo" class="rounded-3xl shadow-xl w-full object-cover" style="max-height:400px">
+                </div>
+                <div class="space-y-6">
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Este site foi criado para ajudar <strong class="text-eng-blue">crianças e adolescentes</strong> a conhecerem conceitos básicos da Engenharia Civil por meio de conteúdos educativos gratuitos e interativos.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-md card-hover">
+                            <div class="bg-eng-blue/10 rounded-xl p-3 flex-shrink-0">
+                                <i data-lucide="users" class="w-6 h-6 text-eng-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Quem Desenvolveu</h4>
+                                <p class="text-gray-500 text-sm">Estudantes e professores do curso de Engenharia Civil.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-md card-hover">
+                            <div class="bg-eng-green/10 rounded-xl p-3 flex-shrink-0">
+                                <i data-lucide="target" class="w-6 h-6 text-eng-green"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Objetivo do Site</h4>
+                                <p class="text-gray-500 text-sm">Ensinar conceitos de engenharia de forma lúdica e acessível.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-md card-hover">
+                            <div class="bg-eng-yellow/10 rounded-xl p-3 flex-shrink-0">
+                                <i data-lucide="baby" class="w-6 h-6 text-eng-yellow"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Público-Alvo</h4>
+                                <p class="text-gray-500 text-sm">Crianças e adolescentes de 8 a 14 anos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-md card-hover">
+                            <div class="bg-eng-purple/10 rounded-xl p-3 flex-shrink-0">
+                                <i data-lucide="heart-handshake" class="w-6 h-6 text-eng-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Projeto de Extensão</h4>
+                                <p class="text-gray-500 text-sm">Vinculado ao projeto de extensão universitária de divulgação da Engenharia Civil.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATEMÁTICA NA ENGENHARIA -->
+    <section id="matematica" class="section-gradient-green py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-green-100 text-eng-green font-bold px-4 py-2 rounded-full text-sm mb-4">📐 MATEMÁTICA NA ENGENHARIA</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">A Matemática das Construções</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">A matemática está em tudo que os engenheiros constróem! Vamos aprender os conceitos mais importantes.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- ÁREA -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-eng-blue to-blue-400 p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl">📏</span>
+                            <h3 class="font-baloo text-2xl font-bold text-white">Área</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-gray-600"><strong class="text-eng-blue">Área</strong> é o espaço ocupado por uma superfície. Imagine o chão do seu quarto — a área é todo o espaço que ele ocupa!</p>
+                        <div class="formula-box rounded-xl p-4">
+                            <p class="font-bold text-gray-800 mb-2">📐 Fórmula:</p>
+                            <p class="text-2xl font-bold text-eng-blue font-mono">A = comprimento × largura</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-4">
+                            <p class="font-bold text-gray-700 mb-1">🏠 Exemplo: Quarto de 4m × 3m</p>
+                            <p class="text-xl font-bold text-eng-blue">A = 4 × 3 = <span class="text-eng-green">12 m²</span></p>
+                        </div>
+                        <!-- Visual representation -->
+                        <div class="flex justify-center">
+                            <div class="relative border-4 border-eng-blue rounded-lg bg-blue-50 flex items-center justify-center" style="width:200px;height:150px">
+                                <span class="text-eng-blue font-bold text-lg">12 m²</span>
+                                <div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-eng-blue text-white text-xs font-bold px-2 py-1 rounded">4 m</div>
+                                <div class="absolute -right-10 top-1/2 -translate-y-1/2 bg-eng-blue text-white text-xs font-bold px-2 py-1 rounded">3 m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERÍMETRO -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-eng-green to-emerald-400 p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl">🔲</span>
+                            <h3 class="font-baloo text-2xl font-bold text-white">Perímetro</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-gray-600"><strong class="text-eng-green">Perímetro</strong> é a soma de todos os lados de uma forma. É como se você caminhasse ao redor de um terreno!</p>
+                        <div class="formula-box rounded-xl p-4">
+                            <p class="font-bold text-gray-800 mb-2">📐 Fórmula:</p>
+                            <p class="text-2xl font-bold text-eng-green font-mono">P = 2 × (comprimento + largura)</p>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4">
+                            <p class="font-bold text-gray-700 mb-1">🏠 Exemplo: Terreno de 4m × 3m</p>
+                            <p class="text-xl font-bold text-eng-green">P = 4 + 4 + 3 + 3 = <span class="text-eng-blue">14 m</span></p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="relative border-4 border-eng-green border-dashed rounded-lg bg-green-50 flex items-center justify-center" style="width:200px;height:150px">
+                                <span class="text-eng-green font-bold text-lg">14 m</span>
+                                <div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-eng-green text-white text-xs font-bold px-2 py-1 rounded">4 m</div>
+                                <div class="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-eng-green text-white text-xs font-bold px-2 py-1 rounded">4 m</div>
+                                <div class="absolute -left-10 top-1/2 -translate-y-1/2 bg-eng-green text-white text-xs font-bold px-2 py-1 rounded">3 m</div>
+                                <div class="absolute -right-10 top-1/2 -translate-y-1/2 bg-eng-green text-white text-xs font-bold px-2 py-1 rounded">3 m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VOLUME -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-eng-orange to-amber-400 p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl">📦</span>
+                            <h3 class="font-baloo text-2xl font-bold text-white">Volume</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-gray-600"><strong class="text-eng-orange">Volume</strong> é o espaço interno de um objeto 3D. É como saber quanto de água cabe numa caixa!</p>
+                        <div class="formula-box rounded-xl p-4">
+                            <p class="font-bold text-gray-800 mb-2">📐 Fórmula:</p>
+                            <p class="text-2xl font-bold text-eng-orange font-mono">V = comprimento × largura × altura</p>
+                        </div>
+                        <div class="bg-orange-50 rounded-xl p-4">
+                            <p class="font-bold text-gray-700 mb-1">📦 Exemplo: Caixa de 2m × 3m × 4m</p>
+                            <p class="text-xl font-bold text-eng-orange">V = 2 × 3 × 4 = <span class="text-eng-green">24 m³</span></p>
+                        </div>
+                        <div class="flex justify-center">
+                            <svg width="180" height="160" viewBox="0 0 180 160">
+                                <polygon points="30,120 90,80 150,120 90,160" fill="#FFF7ED" stroke="#F97316" stroke-width="3"/>
+                                <polygon points="30,120 90,80 90,20 30,60" fill="#FFEDD5" stroke="#F97316" stroke-width="3"/>
+                                <polygon points="90,80 150,120 150,60 90,20" fill="#FED7AA" stroke="#F97316" stroke-width="3"/>
+                                <text x="85" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#F97316">24 m³</text>
+                                <text x="50" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#F97316">2m</text>
+                                <text x="120" y="100" text-anchor="middle" font-size="10" font-weight="bold" fill="#F97316">4m</text>
+                                <text x="55" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#F97316">3m</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ESCALAS -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-eng-purple to-violet-400 p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl">🔬</span>
+                            <h3 class="font-baloo text-2xl font-bold text-white">Escalas</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-gray-600"><strong class="text-eng-purple">Escalas</strong> são usadas para representar objetos grandes em folhas pequenas. É como um mapa que reduz o mundo para caber no papel!</p>
+                        <div class="formula-box rounded-xl p-4">
+                            <p class="font-bold text-gray-800 mb-2">📐 Exemplo: Escala 1:100</p>
+                            <p class="text-xl font-bold text-eng-purple">1 cm no papel = 1 metro real</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-eng-purple text-white text-xs font-bold px-3 py-1 rounded-full">1:50</span>
+                                <span class="text-gray-600 text-sm">1 cm = 0,5 m — Mais detalhes</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-eng-purple text-white text-xs font-bold px-3 py-1 rounded-full">1:100</span>
+                                <span class="text-gray-600 text-sm">1 cm = 1 m — Uso comum</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-eng-purple text-white text-xs font-bold px-3 py-1 rounded-full">1:200</span>
+                                <span class="text-gray-600 text-sm">1 cm = 2 m — Visão geral</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="flex items-end gap-6">
+                                <div class="text-center">
+                                    <div class="bg-eng-purple/20 border-2 border-eng-purple rounded-lg" style="width:40px;height:30px"></div>
+                                    <p class="text-xs font-bold mt-1 text-eng-purple">No papel</p>
+                                </div>
+                                <span class="text-2xl mb-4">=</span>
+                                <div class="text-center">
+                                    <div class="bg-eng-purple/20 border-2 border-eng-purple rounded-lg" style="width:120px;height:90px"></div>
+                                    <p class="text-xs font-bold mt-1 text-eng-purple">Na realidade</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESENHO TÉCNICO -->
+    <section id="desenho" class="section-gradient-yellow py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-yellow-100 text-eng-yellow font-bold px-4 py-2 rounded-full text-sm mb-4">✏️ DESENHO TÉCNICO</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Desenho Técnico para Construir</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">O desenho técnico é a linguagem dos engenheiros! Vamos aprender como eles desenham as construções.</p>
+            </div>
+
+            <!-- Introdução -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 mb-10 card-hover">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="font-baloo text-2xl font-bold text-gray-800 mb-4">O que é Desenho Técnico? 🤔</h3>
+                        <p class="text-gray-600 mb-4">Desenho técnico é uma forma de desenhar com regras e medidas exatas. Diferente do desenho artístico, que é livre e expressivo, o técnico precisa ser preciso para que a construção saia certa!</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-pink-50 rounded-xl p-4 text-center border-2 border-pink-200">
+                                <span class="text-3xl">🎨</span>
+                                <p class="font-bold text-pink-600 mt-2 text-sm">Artístico</p>
+                                <p class="text-xs text-gray-500">Livre, expressivo</p>
+                            </div>
+                            <div class="bg-blue-50 rounded-xl p-4 text-center border-2 border-blue-200">
+                                <span class="text-3xl">📏</span>
+                                <p class="font-bold text-eng-blue mt-2 text-sm">Técnico</p>
+                                <p class="text-xs text-gray-500">Preciso, com medidas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="http://static.photos/workspace/640x360/22" alt="Desenho técnico" class="rounded-2xl shadow-lg max-h-72 object-cover w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Planta Baixa -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 mb-10 card-hover">
+                <h3 class="font-baloo text-2xl font-bold text-gray-800 mb-6 text-center">🏠 Planta Baixa de uma Casa</h3>
+                <p class="text-gray-600 text-center mb-8 max-w-2xl mx-auto">A planta baixa é o desenho visto de cima, como se você estivesse olhando a casa por um avião! Ela mostra todos os cômodos.</p>
+                <div class="flex justify-center">
+                    <svg width="400" height="320" viewBox="0 0 400 320" class="w-full max-w-md">
+                        <!-- Walls -->
+                        <rect x="20" y="20" width="360" height="280" fill="none" stroke="#1e3a5f" stroke-width="6"/>
+                        <!-- Divisions -->
+                        <line x1="160" y1="20" x2="160" y2="200" stroke="#1e3a5f" stroke-width="4"/>
+                        <line x1="20" y1="200" x2="380" y2="200" stroke="#1e3a5f" stroke-width="4"/>
+                        <line x1="260" y1="20" x2="260" y2="200" stroke="#1e3a5f" stroke-width="4"/>
+                        <!-- Doors -->
+                        <rect x="80" y="195" width="30" height="10" fill="white" stroke="none"/>
+                        <path d="M 110,200 A 30,30 0 0,1 80,170" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="4"/>
+                        <rect x="190" y="195" width="30" height="10" fill="white" stroke="none"/>
+                        <path d="M 220,200 A 30,30 0 0,1 190,170" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="4"/>
+                        <rect x="330" y="195" width="30" height="10" fill="white" stroke="none"/>
+                        <path d="M 360,200 A 30,30 0 0,1 330,170" fill="none" stroke="#F97316" stroke-width="2" stroke-dasharray="4"/>
+                        <!-- Room labels -->
+                        <text x="85" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563EB">Quarto 1</text>
+                        <text x="85" y="135" text-anchor="middle" font-size="10" fill="#6B7280">3m × 4m</text>
+                        <text x="210" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563EB">Quarto 2</text>
+                        <text x="210" y="135" text-anchor="middle" font-size="10" fill="#6B7280">3m × 4m</text>
+                        <text x="320" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563EB">Banheiro</text>
+                        <text x="320" y="135" text-anchor="middle" font-size="10" fill="#6B7280">2m × 4m</text>
+                        <text x="200" y="260" text-anchor="middle" font-size="15" font-weight="bold" fill="#2563EB">Sala de Estar</text>
+                        <text x="200" y="280" text-anchor="middle" font-size="10" fill="#6B7280">8m × 3m</text>
+                        <!-- Furniture hints -->
+                        <rect x="40" y="50" width="50" height="40" rx="3" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+                        <text x="65" y="73" text-anchor="middle" font-size="8" fill="#2563EB">Cama</text>
+                        <rect x="170" y="50" width="50" height="40" rx="3" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+                        <text x="195" y="73" text-anchor="middle" font-size="8" fill="#2563EB">Cama</text>
+                        <rect x="300" y="50" width="30" height="30" rx="3" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+                        <text x="315" y="68" text-anchor="middle" font-size="7" fill="#2563EB">Vaso</text>
+                        <!-- Kitchen -->
+                        <line x1="260" y1="200" x2="260" y2="300" stroke="#1e3a5f" stroke-width="3" stroke-dasharray="8"/>
+                        <text x="320" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#F97316">Cozinha</text>
+                        <text x="320" y="278" text-anchor="middle" font-size="10" fill="#6B7280">3m × 3m</text>
+                        <!-- Scale -->
+                        <text x="200" y="315" text-anchor="middle" font-size="10" fill="#8B5CF6" font-weight="bold">Escala 1:100</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Vistas -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 card-hover">
+                <h3 class="font-baloo text-2xl font-bold text-gray-800 mb-6 text-center">👁️ Vistas de uma Casa</h3>
+                <p class="text-gray-600 text-center mb-8 max-w-2xl mx-auto">Os engenheiros desenham a construção de diferentes ângulos para ver todos os detalhes!</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Vista Frontal -->
+                    <div class="view-svg bg-gradient-to-b from-sky-50 to-white rounded-2xl p-6 border-2 border-sky-200 text-center">
+                        <h4 class="font-bold text-eng-blue mb-4">Vista Frontal</h4>
+                        <svg width="160" height="140" viewBox="0 0 160 140" class="mx-auto">
+                            <rect x="20" y="40" width="120" height="100" fill="#FEF3C7" stroke="#1e3a5f" stroke-width="3"/>
+                            <polygon points="20,40 80,5 140,40" fill="#EF4444" stroke="#1e3a5f" stroke-width="3"/>
+                            <rect x="55" y="80" width="30" height="60" fill="#8B5CF6" stroke="#1e3a5f" stroke-width="2"/>
+                            <rect x="35" y="55" width="20" height="20" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="2"/>
+                            <rect x="95" y="55" width="20" height="20" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="2"/>
+                            <circle cx="78" cy="110" r="3" fill="#1e3a5f"/>
+                        </svg>
+                        <p class="text-sm text-gray-500 mt-3">Como vemos de frente 👀</p>
+                    </div>
+                    <!-- Vista Lateral -->
+                    <div class="view-svg bg-gradient-to-b from-green-50 to-white rounded-2xl p-6 border-2 border-green-200 text-center">
+                        <h4 class="font-bold text-eng-green mb-4">Vista Lateral</h4>
+                        <svg width="160" height="140" viewBox="0 0 160 140" class="mx-auto">
+                            <rect x="30" y="40" width="100" height="100" fill="#FEF3C7" stroke="#1e3a5f" stroke-width="3"/>
+                            <polygon points="30,40 80,5 130,40" fill="#EF4444" stroke="#1e3a5f" stroke-width="3"/>
+                            <rect x="55" y="55" width="25" height="25" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="2"/>
+                            <rect x="90" y="55" width="25" height="25" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="2"/>
+                        </svg>
+                        <p class="text-sm text-gray-500 mt-3">Como vemos de lado 👉</p>
+                    </div>
+                    <!-- Vista Superior -->
+                    <div class="view-svg bg-gradient-to-b from-purple-50 to-white rounded-2xl p-6 border-2 border-purple-200 text-center">
+                        <h4 class="font-bold text-eng-purple mb-4">Vista Superior</h4>
+                        <svg width="160" height="140" viewBox="0 0 160 140" class="mx-auto">
+                            <rect x="25" y="20" width="110" height="100" fill="#FEF3C7" stroke="#1e3a5f" stroke-width="3"/>
+                            <line x1="75" y1="20" x2="75" y2="120" stroke="#1e3a5f" stroke-width="2"/>
+                            <line x1="25" y1="70" x2="135" y2="70" stroke="#1e3a5f" stroke-width="2"/>
+                            <rect x="35" y="30" width="20" height="20" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="1"/>
+                            <rect x="90" y="30" width="20" height="20" fill="#BFDBFE" stroke="#1e3a5f" stroke-width="1"/>
+                            <rect x="45" y="80" width="20" height="25" fill="#8B5CF6" stroke="#1e3a5f" stroke-width="1"/>
+                        </svg>
+                        <p class="text-sm text-gray-500 mt-3">Como vemos de cima 🔽</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERIAIS DE CONSTRUÇÃO -->
+    <section id="materiais" class="section-gradient-orange py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-orange-100 text-eng-orange font-bold px-4 py-2 rounded-full text-sm mb-4">🧱 MATERIAIS DE CONSTRUÇÃO</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">O Que Constrói as Casas?</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Cada material tem uma função especial na construção. Vamos conhecê-los!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Concreto -->
+                <div class="material-card bg-white rounded-3xl shadow-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/construction/640x360/10" alt="Concreto" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">🪨</span>
+                            <h3 class="font-baloo text-xl font-bold text-gray-800">Concreto</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">O concreto é uma mistura de cimento, areia, pedra e água. Ele fica duro como pedra e é super resistente!</p>
+                        <div class="bg-gray-100 rounded-xl p-3 mb-3">
+                            <p class="text-xs font-bold text-gray-700">🏗️ Onde é usado:</p>
+                            <p class="text-xs text-gray-500">Fundações, pilares, lajes, calçadas</p>
+                        </div>
+                        <div class="bg-eng-orange/10 rounded-xl p-3">
+                            <p class="text-xs font-bold text-eng-orange">💡 Curiosidade:</p>
+                            <p class="text-xs text-gray-500">O concreto mais antigo do mundo tem mais de 5.000 anos!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aço -->
+                <div class="material-card bg-white rounded-3xl shadow-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/industry/640x360/5" alt="Aço" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">🔩</span>
+                            <h3 class="font-baloo text-xl font-bold text-gray-800">Aço</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">O aço é um metal super forte! Ele funciona como o "esqueleto" das construções, dando apoio e resistência.</p>
+                        <div class="bg-gray-100 rounded-xl p-3 mb-3">
+                            <p class="text-xs font-bold text-gray-700">🏗️ Função nas estruturas:</p>
+                            <p class="text-xs text-gray-500">Vigas, colunas, armaduras, suportes</p>
+                        </div>
+                        <div class="bg-eng-orange/10 rounded-xl p-3">
+                            <p class="text-xs font-bold text-eng-orange">💡 Curiosidade:</p>
+                            <p class="text-xs text-gray-500">O aço pode ser reciclado infinitas vezes sem perder a resistência!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Madeira -->
+                <div class="material-card bg-white rounded-3xl shadow-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/33" alt="Madeira" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">🪵</span>
+                            <h3 class="font-baloo text-xl font-bold text-gray-800">Madeira</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">A madeira é um material natural e renovável. É leve, bonita e usada em muitas partes da construção!</p>
+                        <div class="bg-gray-100 rounded-xl p-3 mb-3">
+                            <p class="text-xs font-bold text-gray-700">🏗️ Aplicações:</p>
+                            <p class="text-xs text-gray-500">Telhados, pisos, portas, janelas, móveis</p>
+                        </div>
+                        <div class="bg-eng-orange/10 rounded-xl p-3">
+                            <p class="text-xs font-bold text-eng-orange">💡 Curiosidade:</p>
+                            <p class="text-xs text-gray-500">Casas de madeira podem durar mais de 100 anos se bem cuidadas!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tijolo -->
+                <div class="material-card bg-white rounded-3xl shadow-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/construction/640x360/20" alt="Tijolo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">🧱</span>
+                            <h3 class="font-baloo text-xl font-bold text-gray-800">Tijolo</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">O tijolo é feito de argila cozida no forno. É o material mais usado para construir paredes no mundo inteiro!</p>
+                        <div class="bg-gray-100 rounded-xl p-3 mb-3">
+                            <p class="text-xs font-bold text-gray-700">🏗️ Utilização:</p>
+                            <p class="text-xs text-gray-500">Paredes, muros, divisórias</p>
+                        </div>
+                        <div class="bg-eng-orange/10 rounded-xl p-3">
+                            <p class="text-xs font-bold text-eng-orange">💡 Curiosidade:</p>
+                            <p class="text-xs text-gray-500">Os tijolos mais antigos foram feitos há mais de 7.000 anos na Mesopotâmia!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURIOSIDADES DA ENGENHARIA -->
+    <section id="curiosidades" class="section-gradient-purple py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-purple-100 text-eng-purple font-bold px-4 py-2 rounded-full text-sm mb-4">🤔 CURIOSIDADES</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Você Sabia?</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Descubra fatos incríveis sobre o mundo da Engenharia Civil!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pontes -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-52 overflow-hidden">
+                        <img src="http://static.photos/cityscape/640x360/55" alt="Ponte" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="bg-eng-purple/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                            <span class="text-2xl">🌉</span>
+                        </div>
+                        <h3 class="font-baloo text-xl font-bold text-gray-800 mb-3">Por que as pontes não caem?</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">As pontes ficam em pé graças aos <strong>pilares</strong> que sustentam o peso e aos <strong>cabos de aço</strong> que distribuem a carga. Os engenheiros calculam cada detalhe para que a ponte suporte carros, pessoas e até ventos fortes!</p>
+                    </div>
+                </div>
+
+                <!-- Prédios -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-52 overflow-hidden">
+                        <img src="http://static.photos/cityscape/640x360/77" alt="Prédios" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="bg-eng-blue/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                            <span class="text-2xl">🏢</span>
+                        </div>
+                        <h3 class="font-baloo text-xl font-bold text-gray-800 mb-3">Como os prédios ficam em pé?</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Os prédios têm uma <strong>fundoção profunda</strong> no chão, como raízes de árvores! Colunas de concreto e aço formam o esqueleto, e as paredes ajudam a distribuir o peso均匀emente.</p>
+                    </div>
+                </div>
+
+                <!-- Prédio mais alto -->
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden card-hover">
+                    <div class="h-52 overflow-hidden">
+                        <img src="http://static.photos/cityscape/640x360/99" alt="Burj Khalifa" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="bg-eng-yellow/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                            <span class="text-2xl">🏗️</span>
+                        </div>
+                        <h3 class="font-baloo text-xl font-bold text-gray-800 mb-3">Qual é o prédio mais alto do mundo?</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">É o <strong>Burj Khalifa</strong>, em Dubai! Ele tem <strong>828 metros</strong> de altura — isso é como empilhar mais de 280 andares! Foram usados 26.000 painéis de vidro e 39.000 toneladas de aço na construção.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOGOS E DESAFIOS -->
+    <section id="jogos" class="section-gradient-cyan py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-cyan-100 text-eng-cyan font-bold px-4 py-2 rounded-full text-sm mb-4">🎮 JOGOS E DESAFIOS</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Hora de Jogar!</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Teste seus conhecimentos e construa sua própria casa virtual!</p>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 mb-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-3xl">🧠</span>
+                    <h3 class="font-baloo text-2xl font-bold text-gray-800">Quiz de Engenharia</h3>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- Progress -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="quizProgress" class="text-sm font-bold text-gray-600">Pergunta 1 de 5</span>
+                            <span id="quizScore" class="text-sm font-bold text-eng-green">Acertos: 0</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="quizProgressBar" class="bg-eng-cyan h-3 rounded-full progress-bar" style="width:20%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question -->
+                    <div id="quizQuestion" class="bg-cyan-50 rounded-2xl p-6 mb-6">
+                        <p class="text-lg font-bold text-gray-800">O que mede a área?</p>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="quizOptions" class="grid gap-3 mb-6">
+                        <button class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-left font-semibold hover:border-eng-cyan hover:bg-cyan-50 transition" onclick="checkAnswer(0)">O comprimento das paredes</button>
+                        <button class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-left font-semibold hover:border-eng-cyan hover:bg-cyan-50 transition" onclick="checkAnswer(1)">O espaço ocupado por uma superfície</button>
+                        <button class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-left font-semibold hover:border-eng-cyan hover:bg-cyan-50 transition" onclick="checkAnswer(2)">A altura do prédio</button>
+                        <button class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-left font-semibold hover:border-eng-cyan hover:bg-cyan-50 transition" onclick="checkAnswer(3)">A quantidade de tijolos</button>
+                    </div>
+
+                    <div id="quizFeedback" class="hidden rounded-xl p-4 mb-4 text-center font-bold"></div>
+
+                    <button id="nextQuizBtn" class="hidden bg-eng-cyan hover:bg-cyan-600 text-white font-bold px-6 py-3 rounded-xl transition w-full" onclick="nextQuestion()">
+                        Próxima Pergunta ➡️
+                    </button>
+                </div>
+
+                <!-- Quiz Result -->
+                <div id="quizResult" class="hidden text-center py-8">
+                    <span class="text-6xl mb-4 block">🏆</span>
+                    <h4 class="font-baloo text-3xl font-bold text-gray-800 mb-2">Quiz Finalizado!</h4>
+                    <p id="quizFinalScore" class="text-xl text-eng-green font-bold mb-4"></p>
+                    <p id="quizMessage" class="text-gray-600 mb-6"></p>
+                    <button class="bg-eng-cyan hover:bg-cyan-600 text-white font-bold px-8 py-3 rounded-xl transition" onclick="restartQuiz()">Jogar Novamente 🔄</button>
+                </div>
+            </div>
+
+            <!-- JOGO DA CONSTRUÇÃO -->
+            <div class="bg-white rounded-3xl shadow-lg p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-3xl">🏗️</span>
+                    <h3 class="font-baloo text-2xl font-bold text-gray-800">Jogo da Construção</h3>
+                </div>
+                <p class="text-gray-600 mb-6">Escolha um material e clique nos espaços para construir sua casa virtual! Clique novamente para remover.</p>
+
+                <!-- Material Selector -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button onclick="selectMaterial('brick')" class="material-selector bg-red-100 border-2 border-red-300 hover:border-red-500 rounded-xl px-5 py-3 font-bold text-sm transition flex items-center gap-2" data-material="brick">
+                        🧱 Tijolo
+                    </button>
+                    <button onclick="selectMaterial('concrete')" class="material-selector bg-gray-100 border-2 border-gray-300 hover:border-gray-500 rounded-xl px-5 py-3 font-bold text-sm transition flex items-center gap-2" data-material="concrete">
+                        🪨 Concreto
+                    </button>
+                    <button onclick="selectMaterial('steel')" class="material-selector bg-slate-100 border-2 border-slate-300 hover:border-slate-500 rounded-xl px-5 py-3 font-bold text-sm transition flex items-center gap-2" data-material="steel">
+                        🔩 Aço
+                    </button>
+                    <button onclick="selectMaterial('wood')" class="material-selector bg-amber-100 border-2 border-amber-300 hover:border-amber-500 rounded-xl px-5 py-3 font-bold text-sm transition flex items-center gap-2" data-material="wood">
+                        🪵 Madeira
+                    </button>
+                    <button onclick="clearWall()" class="bg-red-50 border-2 border-red-200 hover:border-red-400 rounded-xl px-5 py-3 font-bold text-sm transition flex items-center gap-2 text-red-600">
+                        🗑️ Limpar
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="bg-gray-100 rounded-2xl p-4">
+                            <h4 class="font-bold text-gray-700 mb-3 text-center">🧱 Parede (clique para construir)</h4>
+                            <div id="brickWall" class="brick-wall"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-blue-50 rounded-2xl p-6">
+                            <h4 class="font-bold text-eng-blue mb-4">📊 Resumo da Construção</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center bg-white rounded-xl p-3">
+                                    <span class="text-sm font-semibold">🧱 Tijolos</span>
+                                    <span id="countBrick" class="font-bold text-red-600">0</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white rounded-xl p-3">
+                                    <span class="text-sm font-semibold">🪨 Concreto</span>
+                                    <span id="countConcrete" class="font-bold text-gray-600">0</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white rounded-xl p-3">
+                                    <span class="text-sm font-semibold">🔩 Aço</span>
+                                    <span id="countSteel" class="font-bold text-slate-700">0</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white rounded-xl p-3">
+                                    <span class="text-sm font-semibold">🪵 Madeira</span>
+                                    <span id="countWood" class="font-bold text-amber-700">0</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-eng-blue/10 rounded-xl p-3 border-2 border-eng-blue/20">
+                                    <span class="text-sm font-bold text-eng-blue">Total de blocos</span>
+                                    <span id="countTotal" class="font-bold text-eng-blue text-lg">0</span>
+                                </div>
+                            </div>
+                            <div id="buildMessage" class="mt-4 text-center text-sm font-semibold text-eng-green hidden">
+                                🎉 Parabéns! Você está construindo como um engenheiro!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORAS -->
+    <section id="calculadoras" class="section-gradient-pink py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-pink-100 text-eng-pink font-bold px-4 py-2 rounded-full text-sm mb-4">🔢 CALCULADORAS</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Calculadoras de Engenharia</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Use as calculadoras para fazer contas como um engenheiro de verdade!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Calculadora de Área -->
+                <div class="bg-white rounded-3xl shadow-lg p-6 card-hover">
+                    <div class="bg-gradient-to-r from-eng-blue to-blue-400 rounded-2xl p-4 mb-6 text-center">
+                        <span class="text-3xl">📏</span>
+                        <h3 class="font-baloo text-xl font-bold text-white mt-2">Calculadora de Área</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Comprimento (m)</label>
+                            <input type="number" id="areaComp" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-blue focus:outline-none transition" placeholder="Ex: 4" oninput="calcArea()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Largura (m)</label>
+                            <input type="number" id="areaLarg" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-blue focus:outline-none transition" placeholder="Ex: 3" oninput="calcArea()">
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-gray-500">Área =</p>
+                            <p id="areaResult" class="text-3xl font-bold text-eng-blue">0 m²</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Perímetro -->
+                <div class="bg-white rounded-3xl shadow-lg p-6 card-hover">
+                    <div class="bg-gradient-to-r from-eng-green to-emerald-400 rounded-2xl p-4 mb-6 text-center">
+                        <span class="text-3xl">🔲</span>
+                        <h3 class="font-baloo text-xl font-bold text-white mt-2">Calculadora de Perímetro</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Comprimento (m)</label>
+                            <input type="number" id="periComp" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-green focus:outline-none transition" placeholder="Ex: 4" oninput="calcPerimetro()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Largura (m)</label>
+                            <input type="number" id="periLarg" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-green focus:outline-none transition" placeholder="Ex: 3" oninput="calcPerimetro()">
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-gray-500">Perímetro =</p>
+                            <p id="periResult" class="text-3xl font-bold text-eng-green">0 m</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Tijolos -->
+                <div class="bg-white rounded-3xl shadow-lg p-6 card-hover">
+                    <div class="bg-gradient-to-r from-eng-orange to-amber-400 rounded-2xl p-4 mb-6 text-center">
+                        <span class="text-3xl">🧱</span>
+                        <h3 class="font-baloo text-xl font-bold text-white mt-2">Calculadora de Tijolos</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Altura da parede (m)</label>
+                            <input type="number" id="tijAlt" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-orange focus:outline-none transition" placeholder="Ex: 2.8" oninput="calcTijolos()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Largura da parede (m)</label>
+                            <input type="number" id="tijLarg" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-eng-orange focus:outline-none transition" placeholder="Ex: 4" oninput="calcTijolos()">
+                        </div>
+                        <div class="bg-orange-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-gray-500">Aproximadamente</p>
+                            <p id="tijResult" class="text-3xl font-bold text-eng-orange">0 tijolos</p>
+                        </div>
+                        <p class="text-xs text-gray-400 text-center">* Baseado em tijolos de 19×9cm com rejunte de 1cm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="section-gradient-blue py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-14">
+                <span class="inline-block bg-blue-100 text-eng-blue font-bold px-4 py-2 rounded-full text-sm mb-4">🖼️ GALERIA</span>
+                <h2 class="font-baloo text-3xl md:text-4xl lg:text-5xl font-black text-gray-800">Galeria de Imagens</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Veja exemplos incríveis de obras da Engenharia Civil com legendas educativas!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Casa -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/estate/640x360/10" alt="Casa" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🏠 Casa Residencial</h4>
+                            <p class="text-gray-200 text-sm">As casas usam tijolos nas paredes, concreto na fundação e madeira no telhado para criar um lar seguro e confortável.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ponte -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/cityscape/640x360/30" alt="Ponte" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🌉 Ponte</h4>
+                            <p class="text-gray-200 text-sm">Esta ponte utiliza pilares de concreto para suportar grandes cargas e cabos de aço que distribuem o peso uniformemente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Escola -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/education/640x360/5" alt="Escola" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🏫 Escola</h4>
+                            <p class="text-gray-200 text-sm">Prédios escolares precisam de lajes resistentes de concreto armado e boa iluminação natural para o aprendizado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prédio -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/cityscape/640x360/50" alt="Prédio" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🏢 Prédio Comercial</h4>
+                            <p class="text-gray-200 text-sm">Prédios altos usam estruturas de aço e concreto armado, com fundações profundas que funcionam como raízes gigantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Construção -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/construction/640x360/15" alt="Construção" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🏗️ Obra em Andamento</h4>
+                            <p class="text-gray-200 text-sm">Durante a construção, engenheiros acompanham cada etapa: fundação, estrutura, alvenaria e acabamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Natureza -->
+                <div class="gallery-img group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="http://static.photos/aerial/640x360/8" alt="Vista aérea" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-5">
+                            <h4 class="text-white font-bold text-lg mb-1">🛩️ Vista Aérea Urbana</h4>
+                            <p class="text-gray-200 text-sm">O planejamento urbano é parte da engenharia civil — organizar ruas, prédios e espaços verdes para cidades melhores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">🏗️</span>
+                        <span class="font-baloo font-bold text-xl">Eng. Civil Kids</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Projeto educativo para crianças e adolescentes descobrirem o mundo da Engenharia Civil de forma divertida!</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Navegação</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                        <a href="#home" class="hover:text-white transition">Início</a>
+                        <a href="#matematica" class="hover:text-white transition">Matemática</a>
+                        <a href="#sobre" class="hover:text-white transition">Sobre</a>
+                        <a href="#desenho" class="hover:text-white transition">Desenho</a>
+                        <a href="#materiais" class="hover:text-white transition">Materiais</a>
+                        <a href="#jogos" class="hover:text-white transition">Jogos</a>
+                        <a href="#curiosidades" class="hover:text-white transition">Curiosidades</a>
+                        <a href="#calculadoras" class="hover:text-white transition">Calculadoras</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Projeto de Extensão</h4>
+                    <p class="text-gray-400 text-sm">Este site faz parte de um projeto de extensão universitária do curso de Engenharia Civil, com o objetivo de levar educação gratuita e acessível para todos.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                <p>🏗️ Engenharia Civil para Crianças — Projeto Educativo © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-eng-blue hover:bg-blue-700 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-all opacity-0 translate-y-4 z-40" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ==================== MOBILE MENU ====================
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ==================== BACK TO TOP ====================
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // ==================== QUIZ ====================
+        const quizData = [
+            {
+                question: "O que mede a área?",
+                options: ["O comprimento das paredes", "O espaço ocupado por uma superfície", "A altura do prédio", "A quantidade de tijolos"],
+                correct: 1
+            },
+            {
+                question: "Para que serve o concreto?",
+                options: ["Para pintar as paredes", "Para fazer janelas", "Para criar fundações e estruturas resistentes", "Para decorar o jardim"],
+                correct: 2
+            },
+            {
+                question: "O que é uma planta baixa?",
+                options: ["Um desenho da fachada da casa", "Um desenho visto de cima mostrando os cômodos", "Um tipo de planta de jardim", "Uma foto aérea do terreno"],
+                correct: 1
+            },
+            {
+                question: "Qual material é usado como 'esqueleto' das construções?",
+                options: ["Madeira", "Tijolo", "Aço", "Vidro"],
+                correct: 2
+            },
+            {
+                question: "O que significa a escala 1:100?",
+                options: ["1 metro real = 100 metros no papel", "1 cm no papel = 1 metro real", "A casa tem 100 cômodos", "O desenho custa 100 reais"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestion];
+            document.getElementById('quizQuestion').innerHTML = `<p class="text-lg font-bold text-gray-800">${q.question}</p>`;
+            document.getElementById('quizProgress').textContent = `Pergunta ${currentQuestion + 1} de ${quizData.length}`;
+            document.getElementById('quizProgressBar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            document.getElementById('quizScore').textContent = `Acertos: ${score}`;
+
+            const optionsHtml = q.options.map((opt, i) =>
+                `<button class="quiz-option border-2 border-gray-200 rounded-xl p-4 text-left font-semibold hover:border-eng-cyan hover:bg-cyan-50 transition" onclick="checkAnswer(${i})">${opt}</button>`
+            ).join('');
+            document.getElementById('quizOptions').innerHTML = optionsHtml;
+
+            document.getElementById('quizFeedback').classList.add('hidden');
+            document.getElementById('nextQuizBtn').classList.add('hidden');
+        }
+
+        function checkAnswer(index) {
+            if (answered) return;
+            answered = true;
+            const q = quizData[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById('quizFeedback');
+
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                }
+                if (i === index && i !== q.correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (index === q.correct) {
+                score++;
+                feedback.textContent = '✅ Correto! Muito bem!';
+                feedback.className = 'bg-green-100 text-green-700 rounded-xl p-4 text-center font-bold';
+            } else {
+                feedback.textContent = `❌ Ops! A resposta correta era: ${q.options[q.correct]}`;
+                feedback.className = 'bg-red-100 text-red-700 rounded-xl p-4 text-center font-bold';
+            }
+            feedback.classList.remove('hidden');
+            document.getElementById('quizScore').textContent = `Acertos: ${score}`;
+
+            if (currentQuestion < quizData.length - 1) {
+                document.getElementById('nextQuizBtn').classList.remove('hidden');
+            } else {
+                setTimeout(() => {
+                    document.getElementById('quizContainer').classList.add('hidden');
+                    document.getElementById('quizResult').classList.remove('hidden');
+                    document.getElementById('quizFinalScore').textContent = `Você acertou ${score} de ${quizData.length} perguntas!`;
+
+                    const pct = (score / quizData.length) * 100;
+                    let msg = '';
+                    if (pct === 100) msg = '🎉 Perfeito! Você é um verdadeiro engenheiro mirim!';
+                    else if (pct >= 60) msg = '👏 Muito bom! Continue aprendendo e você será um grande engenheiro!';
+                    else msg = '📚 Continue estudando! A engenharia precisa de dedicação!';
+                    document.getElementById('quizMessage').textContent = msg;
+                }, 1500);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+
+        // ==================== CONSTRUCTION GAME ====================
+        let selectedMaterial = 'brick';
+        const wallGrid = document.getElementById('brickWall');
+        const rows = 7;
+        const cols = 6;
+
+        // Create grid cells
+        for (let i = 0; i < rows * cols; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'brick-wall-cell bg-amber-100 rounded cursor-pointer hover:bg-amber-200 transition min-h-[28px] flex items-center justify-center';
+            cell.dataset.index = i;
+            cell.dataset.filled = 'empty';
+            cell.addEventListener('click', () => toggleBrick(cell));
+            wallGrid.appendChild(cell);
+        }
+
+        function selectMaterial(material) {
+            selectedMaterial = material;
+            document.querySelectorAll('.material-selector').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2');
+            });
+            const activeBtn = document.querySelector(`[data-material="${material}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('ring-2', 'ring-offset-2');
+            }
+        }
+
+        // Set default selected
+        selectMaterial('brick');
+
+        function toggleBrick(cell) {
+            if (cell.dataset.filled === 'empty') {
+                cell.dataset.filled = selectedMaterial;
+                cell.className = `brick ${selectedMaterial} rounded cursor-pointer transition min-h-[28px] flex items-center justify-center`;
+                const emoji = { brick: '🧱', concrete: '🪨', steel: '🔩', wood: '🪵' };
+                cell.innerHTML = `<span class="text-xs">${emoji[selectedMaterial]}</span>`;
+            } else {
+                cell.dataset.filled = 'empty';
+                cell.className = 'brick-wall-cell bg-amber-100 rounded cursor-pointer hover:bg-amber-200 transition min-h-[28px] flex items-center justify-center';
+                cell.innerHTML = '';
+            }
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const cells = document.querySelectorAll('#brickWall > *');
+            let counts = { brick: 0, concrete: 0, steel: 0, wood: 0 };
+            cells.forEach(cell => {
+                if (cell.dataset.filled !== 'empty') {
+                    counts[cell.dataset.filled]++;
+                }
+            });
+            document.getElementById('countBrick').textContent = counts.brick;
+            document.getElementById('countConcrete').textContent = counts.concrete;
+            document.getElementById('countSteel').textContent = counts.steel;
+            document.getElementById('countWood').textContent = counts.wood;
+            const total = counts.brick + counts.concrete + counts.steel + counts.wood;
+            document.getElementById('countTotal').textContent = total;
+
+            const msg = document.getElementById('buildMessage');
+            if (total >= 10) {
+                msg.classList.remove('hidden');
+            } else {
+                msg.classList.add('hidden');
+            }
+        }
+
+        function clearWall() {
+            const cells = document.querySelectorAll('#brickWall > *');
+            cells.forEach(cell => {
+                cell.dataset.filled = 'empty';
+                cell.className = 'brick-wall-cell bg-amber-100 rounded cursor-pointer hover:bg-amber-200 transition min-h-[28px] flex items-center justify-center';
+                cell.innerHTML = '';
+            });
+            updateCounts();
+        }
+
+        // ==================== CALCULATORS ====================
+        function calcArea() {
+            const c = parseFloat(document.getElementById('areaComp').value) || 0;
+            const l = parseFloat(document.getElementById('areaLarg').value) || 0;
+            const result = c * l;
+            document.getElementById('areaResult').textContent = `${result.toFixed(2)} m²`;
+        }
+
+        function calcPerimetro() {
+            const c = parseFloat(document.getElementById('periComp').value) || 0;
+            const l = parseFloat(document.getElementById('periLarg').value) || 0;
+            const result = 2 * (c + l);
+            document.getElementById('periResult').textContent = `${result.toFixed(2)} m`;
+        }
+
+        function calcTijolos() {
+            const alt = parseFloat(document.getElementById('tijAlt').value) || 0;
+            const larg = parseFloat(document.getElementById('tijLarg').value) || 0;
+            const areaParede = alt * larg;
+            // Standard brick: 19cm x 9cm with 1cm mortar joint = 20cm x 10cm = 0.20m x 0.10m
+            const areaTijolo = 0.20 * 0.10; // 0.02 m²
+            const numTijolos = Math.ceil(areaParede / areaTijolo);
+            document.getElementById('tijResult').textContent = `${numTijolos} tijolos`;
+        }
+
+        // ==================== SCROLL SPY FOR NAV ====================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+    </script>
+</body>
+</html>
